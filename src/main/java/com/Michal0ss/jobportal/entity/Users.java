@@ -3,7 +3,6 @@ package com.Michal0ss.jobportal.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
-import org.hibernate.usertype.UserType;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.util.Date;
@@ -12,7 +11,7 @@ import java.util.Date;
 @Table(name = "users")
 public class Users {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int userId;
 
     @Column
@@ -28,13 +27,12 @@ public class Users {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "userTypeId", referencedColumnName = "userTypeId")
-    private UserType userTypeId;
+    private UsersType userTypeId;
 
     public Users(){
-
     }
 
-    public Users(int userId, String email, String password, boolean isActive, Date registrationDate, UserType userTypeId) {
+    public Users(int userId, String email, String password, boolean isActive, Date registrationDate, UsersType userTypeId) {
         this.userId = userId;
         this.email = email;
         this.password = password;
@@ -83,11 +81,11 @@ public class Users {
         this.registrationDate = registrationDate;
     }
 
-    public UserType getUserTypeId() {
+    public UsersType getUserTypeId() {
         return userTypeId;
     }
 
-    public void setUserTypeId(UserType userTypeId) {
+    public void setUserTypeId(UsersType userTypeId) {
         this.userTypeId = userTypeId;
     }
 
