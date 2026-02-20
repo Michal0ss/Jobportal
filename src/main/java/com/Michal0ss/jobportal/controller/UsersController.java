@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class UsersController {
@@ -34,8 +35,14 @@ public class UsersController {
     }
 
     @PostMapping("/register/new")
-    public String userRegistration(@Valid Users users) {
-//        System.out.println("User:: " + users);
+    public String userRegistration(@Valid Users users, Model model) {
+        Optional<Users> optionalUsers = usersService.getUserByEmail(users.getEmail());// email istnieje - optional zawiera obiekt users
+
+        if(optionalUsers.isPresent()){ // jesli uzytkownik istnieje
+            model.addAttribute("error", "Email already registered, try to login or register with other email");
+            //kolejna proba logowania
+            register(model);
+        }
         usersService.addNew(users);
         return "dashboard";
     }
