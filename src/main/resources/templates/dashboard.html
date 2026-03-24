@@ -84,6 +84,15 @@
             </li>
         </ul>
 
+        <img
+                class="rounded-circle me-3"
+                height="50px"
+                width="50x"
+                th:if="${user.photosImagePath!=null}"
+                th:src="@{${user?.photosImagePath}}"
+        />
+
+
         <!-- USER NAME -->
         <label th:if="${user != null and user.firstName != null and user.lastName != null}"
                th:text="${user.firstName + ' ' + user.lastName}"
