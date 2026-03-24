@@ -49,7 +49,7 @@ public class UsersController {
             register(model);
         }
         usersService.addNew(users);
-        return "dashboard";
+        return "redirect:/login/";
     }
 
     @GetMapping("/login")
